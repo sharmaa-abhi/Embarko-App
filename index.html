@@ -609,7 +609,7 @@
           ],
           github: "https://github.com/sharmaa-abhi"
         }
-      ],,
+      ],
       skills: [
         { icon: "{ }", name: "JavaScript", rarity: "Core ability" },
         { icon: "R", name: "React", rarity: "Core ability" },
@@ -713,16 +713,21 @@
       document.querySelector('meta[name="theme-color"]').setAttribute('content', theme === 'dark' ? '#101010' : '#f4f4f0');
     }
 
-    // Reveal sections as they enter the viewport.
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-      entries.forEach(entry => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          observer.unobserve(entry.target);
-        }
-      });
-    }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
-    document.querySelectorAll('.reveal').forEach(element => revealObserver.observe(element));
+    // Reveal sections as they enter the viewport, with a safe fallback.
+    const revealElements = document.querySelectorAll('.reveal');
+    if ('IntersectionObserver' in window) {
+      const revealObserver = new IntersectionObserver((entries, observer) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('is-visible');
+            observer.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.12, rootMargin: '0px 0px -35px 0px' });
+      revealElements.forEach(element => revealObserver.observe(element));
+    } else {
+      revealElements.forEach(element => element.classList.add('is-visible'));
+    }
   </script>
 </body>
 </html>
